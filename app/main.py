@@ -44,7 +44,7 @@ def redirect_docs():
 @app.get("/")
 def root():
     return {
-        "message": "Welcome to ShopSphere API Gateway",
+        "message": "Welcome to E_Commerce API Gateway",
         "docs": f"{settings.API_V1_STR}/docs",
         "status": "active"
     }

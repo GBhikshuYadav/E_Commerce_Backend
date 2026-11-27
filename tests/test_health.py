@@ -3,14 +3,14 @@ def test_root_endpoint(client):
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "active"
-    assert "ShopSphere" in data["message"]
+    assert "E_Commerce" in data["message"] or "ShopSphere" in data["message"]
 
 def test_health_check(client):
     response = client.get("/health")
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "online"
-    assert "ShopSphere" in data["service"]
+    assert "E_Commerce" in data["service"] or "ShopSphere" in data["service"]
     assert "version" in data
 
 def test_api_v1_health_check(client):

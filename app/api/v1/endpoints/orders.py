@@ -471,7 +471,7 @@ async def get_order_invoice(
         "order_number": order.order_number,
         "order_date": (order.created_at or datetime.datetime.now(timezone.utc)).strftime("%d-%b-%Y, %I:%M %p"),
         "marketplace": {
-            "name": "ShopSphere India Retail Private Limited",
+            "name": "E_Commerce India Retail Private Limited",
             "gstin": "27AABCS1429B1Z8",
             "pan": "AABCS1429B",
             "address": "Floor 12, Tower 4, World Trade Centre, Lower Parel, Mumbai, Maharashtra - 400013",

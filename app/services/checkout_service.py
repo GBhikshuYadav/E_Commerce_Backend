@@ -111,7 +111,7 @@ class CheckoutService:
         if not coupon_code:
             return 0.0, None
         cleaned = coupon_code.strip().upper()
-        if cleaned in ("FESTIVE10", "SHOPSPHERE10"):
+        if cleaned in ("FESTIVE10", "ECOMMERCE10", "SHOPSPHERE10"):
             discount = round(subtotal * 0.10, 2)
             return discount, cleaned
         elif cleaned == "WELCOME5":

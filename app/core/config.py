@@ -7,7 +7,7 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent.parent
 ENV_PATH = BACKEND_DIR / ".env"
 
 class Settings(BaseSettings):
-    PROJECT_NAME: str = "ShopSphere API"
+    PROJECT_NAME: str = "E_Commerce API"
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api/v1"
     

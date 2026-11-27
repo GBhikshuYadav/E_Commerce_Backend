@@ -1,4 +1,4 @@
-# ShopSphere Backend API
+# E_Commerce Backend API
 
 Enterprise Multi-Vendor E-Commerce Backend powered by **FastAPI**, **PostgreSQL (Supabase)**, **SQLAlchemy 2.0 Async**, **Alembic**, and **Razorpay Sandbox**.
 
