@@ -41,7 +41,7 @@ PRODUCTS_SEED_DATA = [
             }
         ],
         "images": [
-            "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1000&q=80",
             "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1000&q=80"
         ]
     },
@@ -78,7 +78,7 @@ PRODUCTS_SEED_DATA = [
             }
         ],
         "images": [
-            "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1000&q=80"
+            "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1000&q=80"
         ]
     },
     {
@@ -423,7 +423,7 @@ PRODUCTS_SEED_DATA = [
             }
         ],
         "images": [
-            "https://images.unsplash.com/photo-1608248597359-58b211d1645e?auto=format&fit=crop&w=1000&q=80"
+            "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1000&q=80"
         ]
     },
     {
@@ -475,7 +475,7 @@ PRODUCTS_SEED_DATA = [
             }
         ],
         "images": [
-            "https://images.unsplash.com/photo-1508061252224-2375b4e3a418?auto=format&fit=crop&w=1000&q=80"
+            "https://images.unsplash.com/photo-1508736793122-f516e3ba5569?auto=format&fit=crop&w=1000&q=80"
         ]
     },
     {
@@ -580,7 +580,7 @@ PRODUCTS_SEED_DATA = [
             }
         ],
         "images": [
-            "https://images.unsplash.com/photo-1580481077195-c22ae244222f?auto=format&fit=crop&w=1000&q=80"
+            "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=80"
         ]
     },
     {
@@ -706,6 +706,18 @@ async def seed_data(session: AsyncSession):
         res = await session.execute(select(Product).where(Product.slug == p["slug"]))
         existing = res.scalar_one_or_none()
         if existing:
+            # Update images for existing products so live catalog always has latest URLs
+            from sqlalchemy import delete
+            await session.execute(delete(ProductImage).where(ProductImage.product_id == existing.id))
+            for idx, img_url in enumerate(p["images"]):
+                img = ProductImage(
+                    id=uuid.uuid4(),
+                    product_id=existing.id,
+                    image_url=img_url,
+                    is_primary=(idx == 0),
+                    display_order=idx
+                )
+                session.add(img)
             continue
 
         # Get category ID
