@@ -81,7 +81,13 @@ async def list_products(
 
     # 1. Category Filter
     if category_slug:
-        cat_stmt = select(Category.id).where(Category.slug == category_slug)
+        cat_stmt = select(Category.id).where(
+            or_(
+                Category.slug == category_slug,
+                Category.slug == category_slug.lower(),
+                Category.name.ilike(category_slug)
+            )
+        )
         res_cat = await db.execute(cat_stmt)
         matched_cat_id = res_cat.scalar_one_or_none()
         if matched_cat_id:
@@ -96,12 +102,24 @@ async def list_products(
     # 3. Full-Text / Keyword Search Filter
     if q and q.strip():
         term = q.strip()
-        stmt = stmt.where(
-            or_(
-                Product.title.ilike(f"%{term}%"),
-                Product.description.ilike(f"%{term}%")
-            )
+        words = [w for w in term.split() if len(w) >= 2]
+        
+        exact_phrase_cond = or_(
+            Product.title.ilike(f"%{term}%"),
+            Product.description.ilike(f"%{term}%")
         )
+        
+        if len(words) > 1:
+            all_words_cond = and_(*[
+                or_(
+                    Product.title.ilike(f"%{w}%"),
+                    Product.description.ilike(f"%{w}%")
+                )
+                for w in words
+            ])
+            stmt = stmt.where(or_(exact_phrase_cond, all_words_cond))
+        else:
+            stmt = stmt.where(exact_phrase_cond)
 
     # Execute total count (before pagination)
     count_stmt = select(func.count()).select_from(stmt.subquery())

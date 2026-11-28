@@ -23,15 +23,19 @@ def test_add_items_multi_vendor_grouping(client):
     prods = prod_res.json()["items"]
     assert len(prods) >= 2
 
-    # Get details for first product (Apple)
-    p1_res = client.get(f"/api/v1/products/{prods[0]['slug']}")
+    # Pick two products from different vendors
+    p1_prod = prods[0]
+    p2_prod = next((p for p in prods[1:] if p.get("vendor_name") != p1_prod.get("vendor_name")), prods[1])
+
+    # Get details for first product
+    p1_res = client.get(f"/api/v1/products/{p1_prod['slug']}")
     assert p1_res.status_code == 200
     p1_data = p1_res.json()
     v1_id = p1_data["variants"][0]["id"]
     v1_price = p1_data["variants"][0]["selling_price"]
 
-    # Get details for second product (Samsung)
-    p2_res = client.get(f"/api/v1/products/{prods[1]['slug']}")
+    # Get details for second product (from different vendor)
+    p2_res = client.get(f"/api/v1/products/{p2_prod['slug']}")
     assert p2_res.status_code == 200
     p2_data = p2_res.json()
     v2_id = p2_data["variants"][0]["id"]
