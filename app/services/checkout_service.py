@@ -20,6 +20,7 @@ from app.models.order import (
     OrderItem,
     OrderStatusEnum,
     VendorFulfillmentEnum,
+    PaymentStatusEnum as OrderPaymentStatusEnum,
 )
 from app.models.payment import Payment, PaymentStatusEnum, Coupon
 from app.models.catalog import Inventory, InventoryReservation, ProductVariant, Product
@@ -397,7 +398,7 @@ class CheckoutService:
             discount_amount=discount,
             shipping_fee=shipping_fee,
             total_amount=total_payable,
-            payment_status=PaymentStatusEnum.PAID if payment_method != "COD" else PaymentStatusEnum.PENDING,
+            payment_status=OrderPaymentStatusEnum.PAID if payment_method != "COD" else OrderPaymentStatusEnum.PENDING,
             order_status=OrderStatusEnum.CONFIRMED,
             shipping_address_snapshot=shipping_address,
         )
